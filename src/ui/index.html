@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free Transform</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<main id="stage" tabindex="-1">
+  <canvas id="gl"></canvas>
+  <canvas id="overlay"></canvas>
+  <p id="hint"></p>
+  <div id="empty" hidden><p></p></div>
+  <div id="toolbar" role="toolbar" aria-label="Tools"></div>
+  <button id="zoom" title="Fit to view (0)">100%</button>
+</main>
+
+<aside>
+  <header><h1 id="name">Free Transform</h1><button id="restore" class="link" hidden>Restore original</button></header>
+
+  <div id="scroll">
+    <section id="transform" aria-label="Transform">
+      <h2>Transform</h2>
+      <div class="row top">
+        <div id="ref" role="radiogroup" aria-label="Reference point"></div>
+        <div class="grid2" id="place"></div>
+      </div>
+      <div class="grid3" id="angles"></div>
+      <div class="grid4" id="quick"></div>
+    </section>
+
+    <section id="warp" aria-label="Warp" hidden>
+      <h2>Warp style</h2>
+      <div id="presets" role="radiogroup" aria-label="Warp style"></div>
+      <div id="sliders">
+        <div class="seg" id="orient" role="radiogroup" aria-label="Direction">
+          <button data-v="0" role="radio">Horizontal</button><button data-v="1" role="radio">Vertical</button>
+        </div>
+      </div>
+      <div id="meshbox">
+        <h3>Control points</h3>
+        <div class="seg" id="mesh" role="radiogroup" aria-label="Control points">
+          <button data-v="0" role="radio">Handles</button><button data-v="3" role="radio">3 × 3</button><button data-v="4" role="radio">4 × 4</button><button data-v="5" role="radio">5 × 5</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Output">
+      <h2>Result</h2>
+      <label class="field"><span>Output</span>
+        <select id="output"><option value="auto">Auto</option><option value="vector">Vector shapes</option><option value="image">Image</option></select></label>
+      <label class="field"><span>Original</span>
+        <select id="source"><option value="hide">Hide, so I can re-edit</option><option value="keep">Keep visible</option><option value="delete">Delete</option></select></label>
+      <label class="field" id="resrow"><span>Image quality</span>
+        <select id="resolution"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></label>
+      <label class="check" id="strokerow"><input type="checkbox" id="strokes"><span>Transform strokes</span></label>
+    </section>
+  </div>
+
+  <footer>
+    <p id="status" role="status"></p>
+    <div class="actions"><button id="reset">Reset</button><button id="apply" class="primary">Apply</button></div>
+  </footer>
+  <div id="grip" title="Resize window"></div>
+</aside>
+<script>/*JS*/</script>
+</body>
+</html>

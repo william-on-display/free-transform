@@ -1,0 +1,20 @@
+{
+  "name": "Free Transform",
+  "id": "free-transform-dev",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] },
+  "menu": [
+    { "name": "Free Transform…", "command": "free" },
+    { "name": "Skew…", "command": "skew" },
+    { "name": "Distort…", "command": "distort" },
+    { "name": "Perspective…", "command": "perspective" },
+    { "name": "Warp…", "command": "warp" },
+    { "separator": true },
+    { "name": "Transform Again", "command": "again" }
+  ],
+  "relaunchButtons": [{ "command": "edit", "name": "Edit transform" }]
+}
